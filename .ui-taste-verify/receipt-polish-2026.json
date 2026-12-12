@@ -1,0 +1,14 @@
+{
+  "pass": "polish-1",
+  "source": "index.html",
+  "sha256": "2ac731ea488746ce660d74a44d33ec0ff669d8404d364b9bd427fb2e0b2c2f0f",
+  "captures": ["polish-mid-1024.png", "polish2-mid-1024.png", "polish3-topbar-1024.png", "polish-mob-390.png", "polish2-mob-390.png"],
+  "widthsTested": [390, 1024, 1680],
+  "statesExercised": ["load", "fonts-loaded", "sticky-nav", "hero-art-static@<1200", "hero-art-absolute@>=1200", "grid-2col@900-1199", "scroll-snap-gestures"],
+  "findingsFixed": [
+    "R-03/band-600-1200: .hero y .topbar pateaban el padding horizontal de .wrap (shorthand); contenido pegado a bordes bajo 1200px",
+    "hero-art huerfano centrado en banda 900-1199: ahora grid de 2 columnas con el arte en su columna",
+    "padding horizontal restaurado: brandLeft/ctaRight a 48px/961px en 1024"
+  ],
+  "unresolved": []
+}
