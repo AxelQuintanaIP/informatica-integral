@@ -180,6 +180,7 @@
     white-space: nowrap;
   }
   .scroll-hint::first-letter { color: var(--ink-bright); }
+  .scroll-hint.is-out { opacity: 0; transition: opacity .35s ease; }
   @keyframes hintbob { from { translate: -50% 0; } to { translate: -50% 6px; } }
   @media (prefers-reduced-motion: no-preference) { .scroll-hint { animation: hintbob 1.6s ease-in-out infinite alternate; } }
   @media (prefers-reduced-motion: reduce) { .scroll-hint { animation: none; } }
@@ -571,6 +572,22 @@
     </div>
   </div>
 </footer>
+
+<script>
+  (function () {
+    var hint = document.querySelector('.scroll-hint');
+    if (!hint) return;
+    var ticking = false;
+    function update() {
+      ticking = false;
+      hint.classList.toggle('is-out', window.scrollY > 200);
+    }
+    update();
+    addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+  })();
+</script>
 
 </body>
 </html>
