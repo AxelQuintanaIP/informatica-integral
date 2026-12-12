@@ -212,6 +212,10 @@
   }
 
   /* ---- footer / whatsapp window ---- */
+  .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 16px; }
+  .how-item { border-top: 1px solid var(--line-soft); padding-top: 12px; }
+  .how-item b { display: block; margin-bottom: 5px; color: var(--ink-bright); font-size: .95rem; letter-spacing: .04em; }
+  .how-item span { color: var(--ink-soft); font-size: .95rem; line-height: 1.6; }
   .trato-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 40px; }
   .trato-item { border-top: 1px solid var(--line); padding-top: 14px; }
   .trato-item b { display: block; margin-bottom: 5px; color: var(--ink-bright); font-size: .95rem; letter-spacing: .04em; }
@@ -221,14 +225,7 @@
   @media (max-width: 560px) { .trato-strip { grid-template-columns: 1fr; } }
   footer { padding: 28px 0 14px; border-top: 1px solid var(--line); }
   /* la ultima pantalla (servicios + footer) llena el viewport: asi el snap puede subir servicios hasta la nav */
-  @media (min-width: 900px) {
-    footer {
-      min-height: calc(100dvh - 721px);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-  }
+
   footer .wrap { width: 100%; }
   .wa-card-link { display: block; text-decoration: none; color: inherit; }
   .wa-window {
@@ -321,9 +318,34 @@
   @media (max-width: 899px) {
     .hero-art-wrap { display: none; }
   }
-  /* pantallas bajas (800-950px alto): comprimir la ultima pantalla (servicios + footer)
-     para que quepa entera bajo la nav de 55px, sin agregar snap targets (JD-A-001) */
-  @media (min-width: 900px) and (max-height: 950px) {
+  /* compresion de la ultima pantalla (servicios + footer) por altura de viewport:
+     3 bandas para que quepa entera bajo la nav de 55px en cada rango, sin agregar snap targets (JD-A-001) */
+  @media (min-width: 900px) and (max-height: 849px) {
+    section { padding: 6px 0 10px; }
+    .kicker-trato { margin-top: 10px; }
+    h2 { margin-bottom: 8px; }
+    .how { margin-top: 10px; gap: 14px; }
+    .how-item, .trato-item { padding-top: 8px; }
+    .trato-strip { margin-top: 10px; }
+    .modalidad { margin-top: 6px; }
+    .wa-body { padding: 8px 14px; gap: 10px; }
+    .wa-number { font-size: clamp(1.7rem, 3.5vw, 2.6rem); }
+    .wa-link > svg { width: 34px; height: 34px; }
+    footer { padding: 8px 0 4px; }
+    .fineprint { margin-top: 2px; }
+  }
+  @media (min-width: 900px) and (min-height: 850px) and (max-height: 899px) {
+    section { padding: 4px 0 10px; }
+    .kicker-trato { margin-top: 8px; }
+    h2 { margin-bottom: 8px; }
+    .trato-strip { margin-top: 10px; }
+    .modalidad { margin-top: 6px; }
+    .wa-body { padding: 8px 14px; }
+    .wa-number { font-size: clamp(1.8rem, 3.5vw, 2.7rem); }
+    .wa-link > svg { width: 38px; height: 38px; }
+    footer { padding: 8px 0 4px; }
+  }
+  @media (min-width: 900px) and (min-height: 900px) and (max-height: 950px) {
     section { padding: 12px 0 18px; }
     .kicker-trato { margin-top: 20px; }
     h2 { margin-bottom: 16px; }
@@ -332,7 +354,7 @@
     .wa-body { padding: 12px 20px; gap: 14px; }
     .wa-number { font-size: clamp(2rem, 4.5vw, 3.2rem); }
     .wa-link > svg { width: clamp(40px, 4.5vw, 54px); height: clamp(40px, 4.5vw, 54px); }
-    footer { padding: 16px 0 8px; min-height: calc(100dvh - 627px); }
+    footer { padding: 12px 0 6px; }
     .fineprint { margin-top: 4px; }
   }
 </style>
@@ -490,6 +512,12 @@
             <a href="https://wa.me/5491138603176?text=Hola%20Axel%2C%20Quiero%20consultar%20por%20clases%20de%20computaci%C3%B3n." target="_blank" rel="noopener">Consultar por clases</a>
           </div>
         </article>
+      </div>
+      <p class="kicker">CÓMO FUNCIONA [3]</p>
+      <div class="how">
+        <div class="how-item"><b>[1] ME ESCRIBÍS POR WHATSAPP</b><span>Contame qué le pasa a tu compu, sin tecnicismos.</span></div>
+        <div class="how-item"><b>[2] DIAGNÓSTICO Y PRECIO CERRADO</b><span>Mirar qué pasa no cuesta nada; el precio queda fijado antes de empezar.</span></div>
+        <div class="how-item"><b>[3] LO RESUELVO Y LO PROBÁS</b><span>Frente a vos, en tu casa o por videollamada.</span></div>
       </div>
       <p class="kicker kicker-trato">EL TRATO [4]</p>
       <div class="trato-strip">
