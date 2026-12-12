@@ -29,6 +29,8 @@
 
   /* snap: cada gesto de scroll aterriza en la sección siguiente */
   html { scroll-snap-type: y mandatory; scroll-padding-top: 55px; }
+  /* en pantallas bajas (notebooks 13-14) el snap puede atrapar la lectura: se libera */
+  @media (max-height: 780px) { html { scroll-snap-type: none; } }
   .hero, main > section { scroll-snap-align: start; scroll-snap-stop: always; }
   html { scroll-behavior: smooth; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -97,8 +99,7 @@
     background: var(--ink);
     padding: 9px 22px;
     border-radius: 5px;
-    font-weight: bold;
-    text-shadow: none;
+        text-shadow: none;
     white-space: nowrap;
   }
   .nav-cta::before { content: none; }
@@ -226,6 +227,7 @@
     }
   }
   footer .wrap { width: 100%; }
+  .wa-card-link { display: block; text-decoration: none; color: inherit; }
   .wa-window {
     border: 1px solid var(--line);
     border-radius: 10px;
@@ -282,12 +284,6 @@
 
   /* ---- Notebook ASCII generada con Atelier (hero) ---- */
   .hero-art-wrap {
-    position: absolute;
-    right: clamp(16px, 3vw, 56px);
-    top: 63%;
-    translate: 0 -50%;
-    z-index: 1;
-    width: clamp(320px, 22vw, 400px);
     pointer-events: none;
     user-select: none;
     overflow: hidden;
@@ -302,20 +298,19 @@
   @media (prefers-reduced-motion: reduce) {
     .hero-art-wrap { animation: none; }
   }
-  @media (min-width: 900px) and (max-width: 1199px) {
+  @media (min-width: 900px) {
     .hero {
       display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+      grid-template-columns: minmax(0, 1fr) clamp(320px, 22vw, 400px);
       gap: clamp(24px, 4vw, 56px);
       align-items: center;
     }
     .hero-copy { min-width: 0; }
-    .hero h1 { font-size: clamp(3.2rem, 9vw, 7rem); }
+    .hero h1 { font-size: clamp(3.2rem, 8vw, 6.5rem); }
     .hero-art-wrap {
       position: static;
       translate: none;
       width: 100%;
-      max-width: 420px;
       justify-self: end;
     }
   }
@@ -354,19 +349,6 @@
     <div class="hero-art-wrap" aria-hidden="true">
 <svg class="hero-art" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="16 234 1990 1562">
 <g font-family="Share Tech Mono, ui-monospace, monospace" font-size="14" fill="#C8FFE0" dominant-baseline="central" xml:space="preserve">
-<text x="24" y="32.40" textLength="1974.00" lengthAdjust="spacing"><tspan fill="rgb(20,122,61)">                                                                                                                                                                                                                                           </tspan></text>
-<text x="24" y="49.20" textLength="1974.00" lengthAdjust="spacing"><tspan fill="rgb(20,122,61)">                                                                                                                                                                                                                                           </tspan></text>
-<text x="24" y="66.00" textLength="1974.00" lengthAdjust="spacing"><tspan fill="rgb(20,122,61)">                                                                                                                                                                                                                                           </tspan></text>
-<text x="24" y="82.80" textLength="1974.00" lengthAdjust="spacing"><tspan fill="rgb(20,122,61)">                                                                                                                                                                                                                                           </tspan></text>
-<text x="24" y="99.60" textLength="1974.00" lengthAdjust="spacing"><tspan fill="rgb(20,122,61)">                                                                                                                                                                                                                                           </tspan></text>
-<text x="24" y="116.40" textLength="1974.00" lengthAdjust="spacing"><tspan fill="rgb(20,122,61)">                                                                                                                                                                                                                                           </tspan></text>
-<text x="24" y="133.20" textLength="1974.00" lengthAdjust="spacing"><tspan fill="rgb(20,122,61)">                                                                                                                                                                                                                                           </tspan></text>
-<text x="24" y="150.00" textLength="1974.00" lengthAdjust="spacing"><tspan fill="rgb(20,122,61)">                                                                                                                                                                                                                                           </tspan></text>
-<text x="24" y="166.80" textLength="1974.00" lengthAdjust="spacing"><tspan fill="rgb(20,122,61)">                                                                                                                                                                                                                                           </tspan></text>
-<text x="24" y="183.60" textLength="1974.00" lengthAdjust="spacing"><tspan fill="rgb(20,122,61)">                                                                                                                                                                                                                                           </tspan></text>
-<text x="24" y="200.40" textLength="1974.00" lengthAdjust="spacing"><tspan fill="rgb(20,122,61)">                                                                                                                                                                                                                                           </tspan></text>
-<text x="24" y="217.20" textLength="1974.00" lengthAdjust="spacing"><tspan fill="rgb(20,122,61)">                                                                                                                                                                                                                                           </tspan></text>
-<text x="24" y="234.00" textLength="1974.00" lengthAdjust="spacing"><tspan fill="rgb(20,122,61)">                                                                                                                                                   </tspan><tspan fill="rgb(21,126,63)">                                                                         </tspan><tspan fill="rgb(20,122,61)">               </tspan></text>
 <text x="24" y="250.80" textLength="1974.00" lengthAdjust="spacing"><tspan fill="rgb(20,122,61)">                                                                                                                                              </tspan><tspan fill="rgb(26,147,76)"> </tspan><tspan fill="rgb(35,185,98)"> </tspan><tspan fill="rgb(43,219,117)">.</tspan><tspan fill="rgb(49,244,132)">:</tspan><tspan fill="rgb(58,255,142)">*</tspan><tspan fill="rgb(77,255,153)">+</tspan><tspan fill="rgb(82,255,156)">++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</tspan><tspan fill="rgb(63,255,145)">*</tspan><tspan fill="rgb(50,249,134)">:</tspan><tspan fill="rgb(45,228,122)">.</tspan><tspan fill="rgb(37,194,103)">.</tspan><tspan fill="rgb(27,152,78)"> </tspan><tspan fill="rgb(21,126,63)"> </tspan><tspan fill="rgb(20,122,61)">         </tspan></text>
 <text x="24" y="267.60" textLength="1974.00" lengthAdjust="spacing"><tspan fill="rgb(20,122,61)">                                                                                                                                           </tspan><tspan fill="rgb(22,130,66)"> </tspan><tspan fill="rgb(37,194,103)">.</tspan><tspan fill="rgb(51,253,137)">*</tspan><tspan fill="rgb(77,255,153)">+</tspan><tspan fill="rgb(82,255,156)">++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</tspan><tspan fill="rgb(63,255,145)">*</tspan><tspan fill="rgb(41,211,112)">.</tspan><tspan fill="rgb(25,143,73)"> </tspan><tspan fill="rgb(20,122,61)">       </tspan></text>
 <text x="24" y="284.40" textLength="1974.00" lengthAdjust="spacing"><tspan fill="rgb(20,122,61)">                                                                                                                                          </tspan><tspan fill="rgb(34,181,95)"> </tspan><tspan fill="rgb(63,255,145)">*</tspan><tspan fill="rgb(82,255,156)">+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</tspan><tspan fill="rgb(77,255,153)">*</tspan><tspan fill="rgb(39,202,107)">.</tspan><tspan fill="rgb(21,126,63)"> </tspan><tspan fill="rgb(20,122,61)">     </tspan></text>
@@ -459,19 +441,6 @@
 <text x="24" y="1746.00" textLength="1974.00" lengthAdjust="spacing"><tspan fill="rgb(20,122,61)">                                                   </tspan><tspan fill="rgb(34,181,95)"> </tspan><tspan fill="rgb(82,255,156)">++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</tspan><tspan fill="rgb(43,219,117)">:</tspan><tspan fill="rgb(20,122,61)">             </tspan><tspan fill="rgb(34,181,95)"> </tspan><tspan fill="rgb(63,255,145)">*</tspan><tspan fill="rgb(82,255,156)">+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</tspan><tspan fill="rgb(77,255,153)">+</tspan><tspan fill="rgb(39,202,107)"> </tspan><tspan fill="rgb(21,126,63)"> </tspan><tspan fill="rgb(20,122,61)">     </tspan></text>
 <text x="24" y="1762.80" textLength="1974.00" lengthAdjust="spacing"><tspan fill="rgb(20,122,61)">                                                   </tspan><tspan fill="rgb(32,173,90)"> </tspan><tspan fill="rgb(77,255,153)">+</tspan><tspan fill="rgb(82,255,156)">+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</tspan><tspan fill="rgb(40,206,110)">.</tspan><tspan fill="rgb(20,122,61)">              </tspan><tspan fill="rgb(22,130,66)"> </tspan><tspan fill="rgb(38,198,105)"> </tspan><tspan fill="rgb(53,255,139)">*</tspan><tspan fill="rgb(82,255,156)">+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</tspan><tspan fill="rgb(63,255,145)">*</tspan><tspan fill="rgb(42,215,115)">-</tspan><tspan fill="rgb(25,143,73)"> </tspan><tspan fill="rgb(20,122,61)">       </tspan></text>
 <text x="24" y="1779.60" textLength="1974.00" lengthAdjust="spacing"><tspan fill="rgb(20,122,61)">                                                    </tspan><tspan fill="rgb(34,181,95)"> </tspan><tspan fill="rgb(50,249,134)">:</tspan><tspan fill="rgb(77,255,153)">+</tspan><tspan fill="rgb(82,255,156)">+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</tspan><tspan fill="rgb(58,255,142)">*</tspan><tspan fill="rgb(39,202,107)"> </tspan><tspan fill="rgb(21,126,63)"> </tspan><tspan fill="rgb(20,122,61)">                 </tspan><tspan fill="rgb(26,147,76)"> </tspan><tspan fill="rgb(35,185,98)"> </tspan><tspan fill="rgb(43,219,117)">-</tspan><tspan fill="rgb(50,249,134)">:</tspan><tspan fill="rgb(63,255,145)">*</tspan><tspan fill="rgb(77,255,153)">+</tspan><tspan fill="rgb(82,255,156)">++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</tspan><tspan fill="rgb(68,255,148)">*</tspan><tspan fill="rgb(50,249,134)">*</tspan><tspan fill="rgb(45,228,122)">:</tspan><tspan fill="rgb(37,194,103)"> </tspan><tspan fill="rgb(28,156,81)"> </tspan><tspan fill="rgb(21,126,63)"> </tspan><tspan fill="rgb(20,122,61)">         </tspan></text>
-<text x="24" y="1796.40" textLength="1974.00" lengthAdjust="spacing"><tspan fill="rgb(20,122,61)">                                                      </tspan><tspan fill="rgb(21,126,63)">                                                                    </tspan><tspan fill="rgb(20,122,61)">                         </tspan><tspan fill="rgb(21,126,63)">                                                                         </tspan><tspan fill="rgb(20,122,61)">               </tspan></text>
-<text x="24" y="1813.20" textLength="1974.00" lengthAdjust="spacing"><tspan fill="rgb(20,122,61)">                                                                                                                                                                                                                                           </tspan></text>
-<text x="24" y="1830.00" textLength="1974.00" lengthAdjust="spacing"><tspan fill="rgb(20,122,61)">                                                                                                                                                                                                                                           </tspan></text>
-<text x="24" y="1846.80" textLength="1974.00" lengthAdjust="spacing"><tspan fill="rgb(20,122,61)">                                                                                                                                                                                                                                           </tspan></text>
-<text x="24" y="1863.60" textLength="1974.00" lengthAdjust="spacing"><tspan fill="rgb(20,122,61)">                                                                                                                                                                                                                                           </tspan></text>
-<text x="24" y="1880.40" textLength="1974.00" lengthAdjust="spacing"><tspan fill="rgb(20,122,61)">                                                                                                                                                                                                                                           </tspan></text>
-<text x="24" y="1897.20" textLength="1974.00" lengthAdjust="spacing"><tspan fill="rgb(20,122,61)">                                                                                                                                                                                                                                           </tspan></text>
-<text x="24" y="1914.00" textLength="1974.00" lengthAdjust="spacing"><tspan fill="rgb(20,122,61)">                                                                                                                                                                                                                                           </tspan></text>
-<text x="24" y="1930.80" textLength="1974.00" lengthAdjust="spacing"><tspan fill="rgb(20,122,61)">                                                                                                                                                                                                                                           </tspan></text>
-<text x="24" y="1947.60" textLength="1974.00" lengthAdjust="spacing"><tspan fill="rgb(20,122,61)">                                                                                                                                                                                                                                           </tspan></text>
-<text x="24" y="1964.40" textLength="1974.00" lengthAdjust="spacing"><tspan fill="rgb(20,122,61)">                                                                                                                                                                                                                                           </tspan></text>
-<text x="24" y="1981.20" textLength="1974.00" lengthAdjust="spacing"><tspan fill="rgb(20,122,61)">                                                                                                                                                                                                                                           </tspan></text>
-<text x="24" y="1998.00" textLength="1974.00" lengthAdjust="spacing"><tspan fill="rgb(20,122,61)">                                                                                                                                                                                                                                           </tspan></text>
 </g>
 </svg>
 </div>
@@ -511,7 +480,7 @@
         <div class="trato-item"><b>[OK] PROBADO FRENTE A VOS</b><span>Verificás que quedó andando antes de que me vaya.</span></div>
         <div class="trato-item"><b>[OK] GARANTÍA DE REPARACIÓN</b><span>Si la falla vuelve, la reviso sin costo.</span></div>
       </div>
-      <p class="modalidad">&gt; A domicilio o retiro sin cargo en Lanús y alrededores.</p>
+      <p class="modalidad">&gt; A domicilio, retiro sin cargo o soporte remoto en Lanús y alrededores.</p>
     </div>
   </section>
 
@@ -520,14 +489,16 @@
 <footer id="contacto">
   <div class="wrap">
     <div class="wa-window">
+      <a class="wa-card-link" href="https://wa.me/5491138603176?text=Hola!%20Vi%20tu%20p%C3%A1gina%20y%20necesito%20ayuda%20con%20mi%20compu." target="_blank" rel="noopener">
       <div class="wa-body">
-        <a class="wa-link" href="https://wa.me/5491138603176?text=Hola!%20Vi%20tu%20p%C3%A1gina%20y%20necesito%20ayuda%20con%20mi%20compu." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp al 11 3860-3176">
+        <span class="wa-link">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.4 15.36L2.5 21.5l4.28-1.12A9.9 9.9 0 1 0 12.04 2Zm0 18.06a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-2.54.67.68-2.48-.2-.32a8.14 8.14 0 1 1 6.49 4.44Zm4.47-6.1c-.25-.12-1.45-.72-1.67-.8-.23-.08-.4-.12-.56.12-.17.25-.64.8-.79.97-.14.16-.29.19-.54.06-.25-.12-1.04-.38-1.98-1.22a7.4 7.4 0 0 1-1.37-1.7c-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.74 2.66 4.22 3.73.59.25 1.05.4 1.4.52.59.19 1.13.16 1.55.1.48-.07 1.45-.6 1.66-1.17.2-.57.2-1.06.14-1.17-.06-.1-.22-.16-.47-.28Z"/></svg>
           <span class="wa-number">11 3860-3176</span>
-        </a>
+        </span>
         <p class="wa-side">WHATSAPP DIRECTO,<br>SIN VUELTAS</p>
-        <a class="wa-btn" href="https://wa.me/5491138603176?text=Hola!%20Vi%20tu%20p%C3%A1gina%20y%20necesito%20ayuda%20con%20mi%20compu." target="_blank" rel="noopener">Abrir chat &rarr;</a>
+        <span class="wa-btn">Abrir chat &rarr;</span>
       </div>
+      </a>
     </div>
     <p class="fineprint"><span>INFORMÁTICA INTEGRAL</span><span>LANÚS · ARGENTINA</span></p>
   </div>
