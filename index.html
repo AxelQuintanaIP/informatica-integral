@@ -70,9 +70,8 @@
     position: sticky;
     top: 0;
     z-index: 10;
-    background: rgba(5,7,5,.92);
+    background: rgba(5,7,5,.97);
     border-bottom: 1px solid var(--line);
-    backdrop-filter: blur(4px);
   }
   .topbar {
     display: flex;
@@ -314,7 +313,9 @@
     overflow: hidden;
     border-radius: 8px;
     animation: float 6s ease-in-out infinite alternate;
+    animation-play-state: paused;
   }
+  .hero-art-wrap.is-running { animation-play-state: running; }
   .hero-art { display: block; width: 100%; height: auto; filter: brightness(1.1); }
   @keyframes float {
     from { transform: translateY(-4px); }
@@ -586,6 +587,15 @@
     addEventListener('scroll', function () {
       if (!ticking) { ticking = true; requestAnimationFrame(update); }
     }, { passive: true });
+  })();
+
+  (function () {
+    var art = document.querySelector('.hero-art-wrap');
+    if (!art) return;
+    if (!('IntersectionObserver' in window)) { art.classList.add('is-running'); return; }
+    new IntersectionObserver(function (entries) {
+      art.classList.toggle('is-running', entries[0].isIntersecting);
+    }).observe(art);
   })();
 </script>
 
